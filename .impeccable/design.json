@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T18:44:41+00:00",
+  "title": "Design System: xTend",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "oklch(84.0% 0.172 90.4)",
+        "tonalRamp": [
+          "#190600",
+          "#382000",
+          "#593d00",
+          "#7d5c00",
+          "#a37d00",
+          "#cb9f00",
+          "#f4c300",
+          "#ffea61"
+        ]
+      },
+      "signal-lift": {
+        "role": "primary",
+        "displayName": "Signal Lift",
+        "canonical": "oklch(87.7% 0.176 92.7)",
+        "tonalRamp": [
+          "#180600",
+          "#362100",
+          "#583e00",
+          "#7b5d00",
+          "#a07e00",
+          "#c7a100",
+          "#f0c503",
+          "#ffeb55"
+        ]
+      },
+      "signal-ink": {
+        "role": "primary",
+        "displayName": "Signal Ink",
+        "canonical": "oklch(19.9% 0.041 100.7)",
+        "tonalRamp": [
+          "#0f0b00",
+          "#29260d",
+          "#46432c",
+          "#65624d",
+          "#868370",
+          "#a8a694",
+          "#cccaba",
+          "#f1efe1"
+        ]
+      },
+      "late": {
+        "role": "secondary",
+        "displayName": "Retard Red",
+        "canonical": "oklch(61.8% 0.192 28.1)",
+        "tonalRamp": [
+          "#2a0000",
+          "#530000",
+          "#7e0a0a",
+          "#ad2923",
+          "#dd453b",
+          "#ff7365",
+          "#ffa091",
+          "#ffccbd"
+        ]
+      },
+      "late-soft": {
+        "role": "secondary",
+        "displayName": "Soft Retard",
+        "canonical": "oklch(75.9% 0.144 26.1)",
+        "tonalRamp": [
+          "#220000",
+          "#470d0c",
+          "#6e2824",
+          "#97443e",
+          "#c26159",
+          "#f08076",
+          "#ffa59b",
+          "#ffcec4"
+        ]
+      },
+      "hall": {
+        "role": "neutral",
+        "displayName": "Daylight Concrete",
+        "canonical": "oklch(88.3% 0.004 174.5)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#242525",
+          "#414242",
+          "#606261",
+          "#818382",
+          "#a3a6a5",
+          "#c7cac9",
+          "#ecefee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Hall Ink",
+        "canonical": "oklch(21.3% 0.003 247.9)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Hall Ink Soft",
+        "canonical": "oklch(39.7% 0.006 258.3)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a3a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hall Rule",
+        "canonical": "oklch(75.9% 0.006 183.0)",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232625",
+          "#404342",
+          "#5e6261",
+          "#7f8382",
+          "#a1a6a5",
+          "#c5cac9",
+          "#ebf0ef"
+        ]
+      },
+      "board": {
+        "role": "neutral",
+        "displayName": "Board Black",
+        "canonical": "oklch(20.0% 0.003 248.0)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "board-deep": {
+        "role": "neutral",
+        "displayName": "Board Deep",
+        "canonical": "oklch(17.2% 0.003 248.0)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "cell": {
+        "role": "neutral",
+        "displayName": "Flap Charcoal",
+        "canonical": "oklch(27.6% 0.006 258.4)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232528",
+          "#404245",
+          "#5f6164",
+          "#818285",
+          "#a3a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "cell-hi": {
+        "role": "neutral",
+        "displayName": "Flap Charcoal Lit",
+        "canonical": "oklch(30.9% 0.008 264.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#404246",
+          "#5f6165",
+          "#818286",
+          "#a3a5a8",
+          "#c8c9cc",
+          "#edeef1"
+        ]
+      },
+      "cell-edge": {
+        "role": "neutral",
+        "displayName": "Cell Edge",
+        "canonical": "oklch(35.9% 0.008 255.5)",
+        "tonalRamp": [
+          "#090b0e",
+          "#232529",
+          "#3f4246",
+          "#5f6165",
+          "#808286",
+          "#a3a5a8",
+          "#c7c9cc",
+          "#edeff1"
+        ]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "oklch(15.8% 0.003 248.0)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "flap": {
+        "role": "neutral",
+        "displayName": "Flap White",
+        "canonical": "oklch(95.2% 0.008 91.5)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262522",
+          "#43423f",
+          "#62615d",
+          "#84827e",
+          "#a6a5a0",
+          "#cbc9c4",
+          "#f0eee8"
+        ]
+      },
+      "flap-dim": {
+        "role": "neutral",
+        "displayName": "Flap White Dim",
+        "canonical": "oklch(73.6% 0.006 118.0)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61625f",
+          "#82837f",
+          "#a4a5a2",
+          "#c9cac6",
+          "#eeefeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero board's title row only; uppercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, uppercase, max 18ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Itinerary stops and the counter heading."
+      },
+      "board-row": {
+        "displayName": "Board Row",
+        "purpose": "Departure rows and split-flap characters (in fixed-pitch cells), uppercase."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy, sentence case, tabular figures."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Paragraph under a section headline, max 60ch."
+      },
+      "signage": {
+        "displayName": "Signage",
+        "purpose": "Header navigation and hall signs, uppercase."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels, uppercase."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Board column headers, form labels, example disclosure line; uppercase, wide tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hanging-board",
+        "value": "0 30px 60px -30px rgba(20,20,18,.55), 0 2px 6px rgba(20,20,18,.25)",
+        "purpose": "Board panels hung on the concrete ground (counter form drops the second term)."
+      },
+      {
+        "name": "flap-underside",
+        "value": "inset 0 -1px 0 rgba(0,0,0,.35)",
+        "purpose": "Bottom lip of each flap cell."
+      },
+      {
+        "name": "button-press-up",
+        "value": "0 8px 18px -8px rgba(0,0,0,.6)",
+        "purpose": "Yellow button on hover only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Default easing for state transitions, the board settle and the itinerary fill."
+      },
+      {
+        "name": "flap-fall",
+        "value": "100ms cubic-bezier(.5,0,.9,.5)",
+        "purpose": "Upper leaf falling away on each flap step (rotateX to -88deg, dimming)."
+      },
+      {
+        "name": "flap-step",
+        "value": "55ms",
+        "purpose": "Interval between random glyphs before a cell lands; 4 to 9 steps plus the cell index."
+      },
+      {
+        "name": "flap-stagger",
+        "value": "25ms",
+        "purpose": "Delay between adjacent cells starting to flip."
+      },
+      {
+        "name": "board-settle",
+        "value": "900ms",
+        "purpose": "Hero board entrance: 14px rise from 60% opacity (no-preference only)."
+      },
+      {
+        "name": "itinerary-fill",
+        "value": "1.6s",
+        "purpose": "Yellow fill running along the itinerary track on scroll into view."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Flaps set final text directly, fills jump, smooth scroll off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "900px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one button style: signal yellow, uppercase condensed label, trailing arrow.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Réserver un appel <svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:0;border-radius:8px;background:var(--signal);color:var(--signal-ink);font:700 1.15rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s} .ds-btn svg{transition:transform .25s var(--ease)} .ds-btn:hover{background:#ffd21a;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)} .ds-btn:hover svg{transform:translateX(3px)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid var(--signal);outline-offset:3px} .ds-btn[disabled]{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Board-docked Button",
+      "kind": "button",
+      "refersTo": "button-board-dock",
+      "description": "The primary action docked in a board's footer strip.",
+      "html": "<div class=\"ds-foot\"><p>Premier échange : on regarde ensemble les tâches qui vous ralentissent.</p><a class=\"ds-btn ds-btn-dock\" href=\"#\">Réserver un appel <svg viewBox=\"0 0 20 20\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:0;border-radius:8px;background:var(--signal);color:var(--signal-ink);font:700 1.15rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s} .ds-btn svg{transition:transform .25s var(--ease)} .ds-btn:hover{background:#ffd21a;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)} .ds-btn:hover svg{transform:translateX(3px)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid var(--signal);outline-offset:3px} .ds-btn[disabled]{opacity:.55;cursor:not-allowed} .ds-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding:18px 32px;background:#0f1011;border-top:2px solid var(--seam);border-radius:0 0 14px 14px} .ds-foot p{margin:0;color:var(--flap-dim);font:400 1rem/1.5 var(--text)} .ds-btn-dock{height:56px;padding:0 28px;font-size:1.25rem}"
+    },
+    {
+      "name": "Split-flap Status",
+      "kind": "custom",
+      "refersTo": "flap-cell",
+      "description": "Signature device: one character per fixed-pitch cell; red when late, yellow when automated.",
+      "html": "<div class=\"ds-stack\"><span class=\"ds-flaps ds-late\" aria-label=\"EN RETARD\"><i aria-hidden=\"true\">E</i><i aria-hidden=\"true\">N</i><i aria-hidden=\"true\">&nbsp;</i><i aria-hidden=\"true\">R</i><i aria-hidden=\"true\">E</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">A</i><i aria-hidden=\"true\">R</i><i aria-hidden=\"true\">D</i><i aria-hidden=\"true\">&nbsp;</i></span><span class=\"ds-flaps ds-done\" aria-label=\"AUTOMATISÉ\"><i aria-hidden=\"true\">A</i><i aria-hidden=\"true\">U</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">O</i><i aria-hidden=\"true\">M</i><i aria-hidden=\"true\">A</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">I</i><i aria-hidden=\"true\">S</i><i aria-hidden=\"true\">É</i></span><span class=\"ds-flaps \" aria-label=\"BIENTÔT\"><i aria-hidden=\"true\">B</i><i aria-hidden=\"true\">I</i><i aria-hidden=\"true\">E</i><i aria-hidden=\"true\">N</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">Ô</i><i aria-hidden=\"true\">T</i></span></div>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-flaps{display:inline-flex;gap:1px;font:700 1.4rem/1.15 var(--display);text-transform:uppercase} .ds-flaps i{position:relative;display:inline-grid;place-items:center;width:1em;height:1.5em;background:var(--cell);border-radius:3px;font-style:normal;font-size:1.05em;color:var(--flap);box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)} .ds-flaps i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--seam)} .ds-flaps.ds-late i{color:var(--late)} .ds-flaps.ds-done i{color:var(--signal)} .ds-stack{display:grid;gap:10px;justify-items:start;background:var(--board);padding:20px;border-radius:12px}"
+    },
+    {
+      "name": "Departure Board",
+      "kind": "card",
+      "refersTo": "board-panel",
+      "description": "Board panel with column headers and departure rows; the hero's main object.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-cols\"><span>Heure</span><span>Tâche</span><span class=\"ds-r\">État</span></div><div class=\"ds-row\"><span class=\"ds-t\">08:00</span><span>Relances des factures impayées</span><span class=\"ds-r\"><span class=\"ds-flaps ds-late\" aria-label=\"EN RETARD\"><i aria-hidden=\"true\">E</i><i aria-hidden=\"true\">N</i><i aria-hidden=\"true\">&nbsp;</i><i aria-hidden=\"true\">R</i><i aria-hidden=\"true\">E</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">A</i><i aria-hidden=\"true\">R</i><i aria-hidden=\"true\">D</i><i aria-hidden=\"true\">&nbsp;</i></span></span></div><div class=\"ds-row\"><span class=\"ds-t\">09:15</span><span>Prise de rendez-vous</span><span class=\"ds-r\"><span class=\"ds-flaps ds-done\" aria-label=\"AUTOMATISÉ\"><i aria-hidden=\"true\">A</i><i aria-hidden=\"true\">U</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">O</i><i aria-hidden=\"true\">M</i><i aria-hidden=\"true\">A</i><i aria-hidden=\"true\">T</i><i aria-hidden=\"true\">I</i><i aria-hidden=\"true\">S</i><i aria-hidden=\"true\">É</i></span></span></div></div>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)} .ds-flaps{display:inline-flex;gap:1px;font:700 1.4rem/1.15 var(--display);text-transform:uppercase} .ds-flaps i{position:relative;display:inline-grid;place-items:center;width:1em;height:1.5em;background:var(--cell);border-radius:3px;font-style:normal;font-size:1.05em;color:var(--flap);box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)} .ds-flaps i::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--seam)} .ds-flaps.ds-late i{color:var(--late)} .ds-flaps.ds-done i{color:var(--signal)} .ds-board{background:var(--board);color:var(--flap);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,20,18,.55),0 2px 6px rgba(20,20,18,.25)} .ds-cols,.ds-row{display:grid;grid-template-columns:6.5ch minmax(0,1fr) auto;gap:20px;align-items:center;padding:0 28px} .ds-cols{font:700 .8rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--flap-dim);padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--seam)} .ds-row{min-height:60px;border-bottom:1px solid var(--seam);font:700 1.3rem/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase} .ds-row:nth-child(odd){background:rgba(255,255,255,.018)} .ds-t{color:var(--signal)} .ds-r{justify-self:end} .ds-row .ds-flaps{font-size:1rem}"
+    },
+    {
+      "name": "Board Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Charcoal field on the counter form, yellow caret and focus, red border with guidance on error.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-field\"><label for=\"ds-e\">Email</label><input id=\"ds-e\" placeholder=\"vous@entreprise.fr\"></div><div class=\"ds-field\"><label for=\"ds-e2\">Email</label><input id=\"ds-e2\" aria-invalid=\"true\" value=\"vous@entreprise\"><p class=\"ds-err\">Cet email semble incomplet. Vérifiez-le, par exemple : vous@entreprise.fr</p></div></div>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}  .ds-wrap{background:var(--board);padding:24px;border-radius:14px;display:grid;gap:18px} .ds-field{display:grid;gap:8px} .ds-field label{font:700 .9rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--flap-dim)} .ds-field input{font:400 1.05rem/1.4 var(--text);color:var(--flap);background:var(--cell);border:1px solid #3a3d41;border-radius:8px;padding:14px 16px;caret-color:var(--signal);transition:border-color .2s} .ds-field input::placeholder{color:#8d8f8c} .ds-field input:hover{border-color:#55585d} .ds-field input:focus-visible{outline:2px solid var(--signal);outline-offset:1px;border-color:var(--signal)} .ds-field input[aria-invalid='true']{border-color:var(--late)} .ds-err{margin:0;font:400 .92rem/1.4 var(--text);color:#ff8a80}"
+    },
+    {
+      "name": "Hall Signage Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Header signage: wordmark, uppercase nav links, live clock in yellow.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-mark\" href=\"#\"><svg viewBox=\"0 0 26 26\" width=\"26\" height=\"26\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"24\" height=\"24\" rx=\"5\" fill=\"#f5c400\"/><path d=\"M7 8l5 5-5 5M14 18h6\" stroke=\"#1a1600\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>x<b>T</b>end</span></a><nav class=\"ds-nav\"><a href=\"#\">Méthode</a><a href=\"#\">Tâches</a><a href=\"#\">Questions</a><a href=\"#\">Contact</a></nav><span class=\"ds-clock\">14:05</span></header>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}  .ds-bar{display:flex;align-items:center;gap:24px;min-height:64px;padding:0 24px;background:var(--board);color:var(--flap)} .ds-mark{display:flex;align-items:center;gap:10px;font:700 1.75rem/1 var(--display);letter-spacing:.01em;text-decoration:none;color:var(--flap)} .ds-mark b{color:var(--signal)} .ds-nav{display:flex;gap:28px;margin-left:auto} .ds-nav a{font:700 1rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--flap-dim);padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s} .ds-nav a:hover{color:var(--flap);border-color:var(--signal)} .ds-nav a:focus-visible{outline:3px solid var(--signal);outline-offset:3px} .ds-clock{font:700 1.5rem/1 var(--display);letter-spacing:.04em;color:var(--signal)}"
+    },
+    {
+      "name": "Group Chip",
+      "kind": "chip",
+      "refersTo": "group-chip",
+      "description": "Yellow lettered square marking a row group on the second board.",
+      "html": "<div class=\"ds-grp\"><b class=\"ds-q\">A</b>Administratif</div>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}  .ds-grp{display:flex;align-items:center;gap:12px;background:var(--board);color:var(--flap);padding:16px 24px;font:700 1.35rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em} .ds-q{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:5px;background:var(--signal);color:var(--signal-ink);font-size:.85em}"
+    },
+    {
+      "name": "Itinerary Line",
+      "kind": "custom",
+      "description": "The method as a line with stops: black track, yellow fill, ringed stops, square terminus.",
+      "html": "<div class=\"ds-line\"><span class=\"ds-fill\"></span><ol class=\"ds-stops\"><li><h3>Diagnostic</h3><p>Un appel pour lister ce qui se répète.</p></li><li><h3>Plan</h3><p>On choisit les automatisations utiles.</p></li><li class=\"ds-end\"><h3>Suivi</h3><p>On vérifie que tout tourne.</p></li></ol></div>",
+      "css": ":host{--hall:#d6d9d8;--ink:#18191a;--ink-2:#45474a;--board:#151617;--cell:#26282b;--cell-hi:#2e3034;--seam:#0c0d0e;--flap:#f1efe9;--flap-dim:#a9aaa6;--signal:#f5c400;--signal-ink:#1a1600;--late:#e2483d;--rule:#adb2b1;--display:'Barlow Condensed','Arial Narrow',sans-serif;--text:'Barlow',system-ui,sans-serif;--ease:cubic-bezier(.16,1,.3,1)}  .ds-line{position:relative;background:var(--hall);color:var(--ink);padding:24px} .ds-line::before,.ds-fill{content:'';position:absolute;left:36px;top:35px;height:6px;border-radius:3px} .ds-line::before{right:36px;background:var(--ink)} .ds-fill{width:55%;background:var(--signal);transition:width 1.6s var(--ease)} .ds-line:hover .ds-fill{width:calc(100% - 72px)} .ds-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px} .ds-stops li{position:relative;padding-top:44px} .ds-stops li::before{content:'';position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--signal);border:6px solid var(--ink);box-sizing:border-box} .ds-stops li.ds-end::before{border-radius:5px} .ds-stops h3{margin:0 0 8px;font:700 1.6rem/1 var(--display);text-transform:uppercase} .ds-stops p{margin:0;color:var(--ink-2);font:400 1rem/1.6 var(--text)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Station Hall in Daylight",
+    "overview": "The page is a railway concourse at midday. The ground is pale, cool concrete; on it hang matte black departure boards made of charcoal flap cells, lettered in white. A business's recurring chores are the departures. They start the day flagged in red as late and flip, cell by cell, to automated in signal yellow. Everything else in the system follows from that one object: tables are boards, the method is an itinerary with stops, the FAQ is traveller information, and the contact form is the ticket counter.\n\nThe world runs in two materials, alternating like the hall and its signage: light concrete sections carry reading copy in near-black ink, and dark board panels carry the data, the status and the primary action. The density is that of a real board: tight rows, hairline seams, uppercase condensed lettering. The light sections around the boards get generous air. The world deliberately refuses the AI-agency default of a dark gradient, a glowing network illustration and three feature cards. There is no glow and no gradient anywhere, and no raster imagery: the board itself is the illustration.",
+    "keyCharacteristics": [
+      "Two materials only: concrete hall (light) and board panel (dark), never a third surface family.",
+      "Signal yellow is the single accent: status \"done\", the time column, the primary action, focus.",
+      "Red exists only as the \"EN RETARD\" status and form errors, never as decoration.",
+      "Display type is uppercase Barlow Condensed 700; reading copy is Barlow 400 in sentence case.",
+      "Split-flap cells are the signature device, animated with a short mechanical fall, and fully static under reduced motion.",
+      "No images, no glow, no gradients: depth comes from panel shadow and dark-on-light contrast."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Yellow is the only accent and it always means \"on time, go, or here\". It is never used as a background for a section, a card or a decorative shape.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Late Rule",
+        "body": "Red marks lateness and errors. Nothing else on the page is red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Concrete, Not Cream Rule",
+        "body": "The ground stays a cool grey. A warm or paper-toned ground turns the hall into a stationery shop.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettered Flap Rule",
+        "body": "Flap characters are Barlow Condensed 700 inside fixed-pitch cells, not a monospace face. Real Solari flaps are lettered in a condensed grotesque, and the cell, not the font, fixes the pitch. Do not swap in a monospace font to get alignment.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Uppercase condensed announces; sentence-case Barlow explains. Never set a paragraph in the condensed face, and never set a heading in the body face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hung Panel Rule",
+        "body": "Only board panels on the concrete ground cast shadows. Nothing inside a board, and nothing in a light section, is lifted.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put data, status and the primary action on a board panel, and reading copy on concrete.",
+      "**Do** keep Signal Yellow as the single accent, on status \"done\", time, the primary action and focus.",
+      "**Do** set flap characters in Barlow Condensed 700 inside fixed-pitch cells.",
+      "**Do** keep reading copy in Barlow 400 sentence case at 1.6 line height, capped between 60 and 68ch.",
+      "**Do** draw structure with seams (1px between rows, 2px between board sections) rather than with boxes and cards.",
+      "**Do** label demonstration content as examples, and show missing proof as a dashed empty slot.",
+      "**Do** make every flip and fill fall back to its final state under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use a gradient, a glow, a blurred halo or a network illustration.",
+      "**Don't** use red for anything except lateness and errors.",
+      "**Don't** warm the ground toward cream or paper; the hall is cool concrete.",
+      "**Don't** substitute a monospace face for the flap lettering.",
+      "**Don't** add a secondary or ghost button style; there is one yellow button.",
+      "**Don't** add raster imagery; the board is the illustration.",
+      "**Don't** put small uppercase labels above section headlines."
+    ]
+  }
+}
