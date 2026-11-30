@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xTend · IA et automatisation pour TPE et PME</title>
+<meta name="description" content="xTend repère les tâches répétitives qui coûtent des heures à votre entreprise et les automatise avec l'IA. Réservez un appel.">
+<meta name="theme-color" content="#151617">
+<link rel="preload" href="assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/barlow-condensed-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/barlow-condensed-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/barlow-condensed-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/barlow-condensed-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/barlow-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/barlow-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/barlow-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/barlow-700-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --hall:#d6d9d8;          /* concrete hall, daylight */
+  --hall-2:#cacecd;
+  --ink:#18191a;
+  --ink-2:#45474a;
+  --board:#151617;
+  --cell:#26282b;
+  --cell-hi:#2e3034;
+  --seam:#0c0d0e;
+  --flap:#f1efe9;
+  --flap-dim:#a9aaa6;
+  --signal:#f5c400;
+  --signal-ink:#1a1600;
+  --late:#e2483d;
+  --rule:#adb2b1;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --text:"Barlow",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+  --max:1240px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--ink-2) var(--hall)}
+body{margin:0;background:var(--hall);color:var(--ink);font:400 1.0625rem/1.6 var(--text);font-variant-numeric:tabular-nums}
+::selection{background:var(--signal);color:var(--signal-ink)}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Hall signage (header) ---------- */
+.hall-bar{background:var(--board);color:var(--flap)}
+.hall-bar .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.mark{font:700 1.75rem/1 var(--display);letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark b{color:var(--signal);font-weight:700}
+.mark svg{width:26px;height:26px}
+.hall-nav{display:flex;gap:28px;margin-left:auto}
+.hall-nav a{font:700 1rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--flap-dim);padding:8px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.hall-nav a:hover{color:var(--flap);border-color:var(--signal)}
+.clock{font:700 1.5rem/1 var(--display);letter-spacing:.04em;color:var(--signal);min-width:4.2ch;text-align:right}
+
+/* ---------- The board ---------- */
+.hero{padding:clamp(20px,3vw,40px) 0 clamp(56px,7vw,96px)}
+.board{background:var(--board);color:var(--flap);border-radius:14px;box-shadow:0 30px 60px -30px rgba(20,20,18,.55),0 2px 6px rgba(20,20,18,.25);overflow:hidden}
+.board-head{padding:clamp(24px,3.4vw,44px) clamp(20px,4vw,48px) clamp(18px,2.4vw,28px);border-bottom:2px solid var(--seam)}
+.board-head h1{margin:0;font:700 clamp(2.6rem,6.4vw,5.4rem)/.95 var(--display);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.board-head h1 em{font-style:normal;color:var(--signal)}
+.head-sub{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:16px}
+.head-sub p:first-child{margin:0;max-width:46ch;color:var(--flap-dim);font-size:1.125rem}
+.board-head p strong{color:var(--flap);font-weight:700}
+.board-meta{flex:none;margin:0 0 4px;font:700 .9rem/1.3 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--flap-dim)}
+.board-meta span{color:var(--flap)}
+
+.rows{list-style:none;margin:0;padding:0}
+.cols,.row{display:grid;grid-template-columns:6.5ch minmax(0,1fr) 11ch auto;gap:clamp(12px,2vw,28px);align-items:center;padding:0 clamp(20px,4vw,48px)}
+.cols{font:700 .8rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--flap-dim);padding-top:14px;padding-bottom:12px;border-bottom:1px solid var(--seam)}
+.row{min-height:60px;border-bottom:1px solid var(--seam);font:700 clamp(1.15rem,1.9vw,1.5rem)/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.row:nth-child(even){background:rgba(255,255,255,.018)}
+.row .t{color:var(--signal)}
+.row .svc{color:var(--flap-dim);font-size:.85em}
+.cols .st,.row .st{justify-self:end}
+
+/* split-flap cells */
+.flaps{display:inline-flex;gap:1px}
+.flaps i{position:relative;display:inline-grid;place-items:center;width:1em;height:1.5em;background:var(--cell);border-radius:3px;font-style:normal;font-size:1.05em;perspective:240px;color:var(--flap);box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+.flaps i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--seam)}
+.flaps i .leaf{position:absolute;inset:0;display:grid;place-items:center;background:var(--cell-hi);border-radius:3px;clip-path:inset(0 0 50% 0);transform-origin:50% 50%;animation:fall .1s cubic-bezier(.5,0,.9,.5) forwards;z-index:1}
+@keyframes fall{to{transform:rotateX(-88deg);filter:brightness(.6)}}
+.st.late .flaps i{color:var(--late)}
+.st.done .flaps i{color:var(--signal)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border:0;border-radius:8px;background:var(--signal);color:var(--signal-ink);font:700 1.15rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s}
+.btn svg{width:20px;height:20px;transition:transform .25s var(--ease)}
+.btn:hover{background:#ffd21a;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.board-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding:18px clamp(20px,4vw,48px);background:#0f1011;border-top:2px solid var(--seam)}
+.board-foot .note{margin:0;color:var(--flap-dim);font-size:1rem}
+.board-foot .btn{height:56px;padding:0 28px;font-size:1.25rem}
+.sample{font:700 .75rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--flap-dim);padding:12px clamp(20px,4vw,48px) 0}
+
+/* ---------- Hall sections ---------- */
+section{scroll-margin-top:24px}
+.sec{padding:clamp(64px,9vw,128px) 0}
+.sec h2{margin:0 0 16px;font:700 clamp(2.25rem,5vw,3.75rem)/.98 var(--display);letter-spacing:-.005em;text-transform:uppercase;text-wrap:balance;max-width:18ch}
+.lede{margin:0;max-width:60ch;color:var(--ink-2);font-size:1.15rem}
+
+/* itinerary: a line with stops */
+.line{position:relative;margin:56px 0 0}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.line::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:6px;border-radius:3px;background:var(--ink)}
+.line .fill{position:absolute;left:12px;top:11px;height:6px;border-radius:3px;background:var(--signal);width:0;transition:width 1.6s var(--ease)}
+.line.go .fill{width:calc(100% - 24px)}
+.stop{position:relative;padding-top:44px}
+.stop.end::before{border-radius:5px}
+.stop::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--hall);border:6px solid var(--ink);transition:border-color .4s var(--ease) var(--d,0s),background .4s var(--ease) var(--d,0s)}
+.line.go .stop.end::before{border-radius:5px}
+.stop::before{border-color:var(--ink);background:var(--signal)}
+.stop h3{margin:0 0 8px;font:700 1.6rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.stop p{margin:0;color:var(--ink-2);max-width:30ch}
+
+/* second board: what we automate (denser, static) */
+.sec-dark{background:var(--board);color:var(--flap)}
+.sec-dark .lede{color:var(--flap-dim)}
+.board2{margin-top:48px;border:2px solid var(--seam);border-radius:12px;overflow:hidden}
+.b2-cols,.b2-row{display:grid;grid-template-columns:minmax(0,1fr) 16ch;gap:24px;padding:0 clamp(18px,3vw,32px)}
+.b2-cols{font:700 .8rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--flap-dim);padding-top:14px;padding-bottom:12px;background:#0f1011}
+.grp-h{padding:16px clamp(18px,3vw,32px) 10px;border-top:2px solid var(--seam);font:700 1.35rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.grp-h span{display:flex;align-items:center;gap:12px}
+.grp-h .q{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:5px;background:var(--signal);color:var(--signal-ink);font-size:.85em}
+.b2-row{padding-top:11px;padding-bottom:11px;border-top:1px solid #26282b;font:700 1.15rem/1.25 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.b2-row span:last-child{color:var(--flap-dim)}
+
+/* references slot (honest, no invented proof) */
+.slot{margin-top:2px}
+.slot-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px clamp(20px,3vw,36px);border:2px dashed #3a3d41;border-radius:12px;margin-top:24px;font:700 1.2rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--flap-dim)}
+.slot-row .flaps i{color:var(--flap)}
+
+/* FAQ: voyageur information */
+.faq{margin-top:40px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font:700 clamp(1.3rem,2.2vw,1.65rem)/1.15 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:28px;height:28px;transition:transform .35s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq summary:hover{color:var(--ink-2)}
+.faq .a{padding:0 0 26px;max-width:68ch;color:var(--ink-2)}
+.faq .a p{margin:0}
+
+/* Guichet: the contact form */
+.guichet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.guichet aside p{color:var(--ink-2);max-width:42ch}
+.guichet aside ul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--rule)}
+.guichet aside li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule)}
+.todo{color:#b3261e;font-weight:700}
+.guichet aside li b{font:700 1.05rem/1 var(--display);letter-spacing:.1em;text-transform:uppercase;min-width:6ch}
+.counter{background:var(--board);color:var(--flap);border-radius:14px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 60px -30px rgba(20,20,18,.5)}
+.counter-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid var(--seam)}
+.counter-head h3{margin:0;font:700 1.75rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.field{display:grid;gap:8px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{font:700 .9rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--flap-dim)}
+.field label small{font:400 .9rem/1 var(--text);letter-spacing:0;text-transform:none}
+.field input,.field textarea{font:400 1.05rem/1.4 var(--text);color:var(--flap);background:var(--cell);border:1px solid #3a3d41;border-radius:8px;padding:14px 16px;width:100%;caret-color:var(--signal);transition:border-color .2s}
+.field textarea{min-height:120px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8d8f8c}
+.field input:hover,.field textarea:hover{border-color:#55585d}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--signal);outline-offset:1px;border-color:var(--signal)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--late)}
+.err{min-height:0;font-size:.92rem;color:#ff8a80}
+.err:empty{display:none}
+.counter .btn{width:100%;margin-top:8px;height:58px;font-size:1.3rem}
+.status{margin-top:16px;font-size:.98rem;color:var(--flap-dim)}
+.status.ok{color:var(--signal)}
+
+/* footer signage */
+.foot{background:var(--board);color:var(--flap-dim);padding:36px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+.foot .mark{color:var(--flap);font-size:1.5rem}
+.foot p{margin:0;font-size:.95rem}
+
+/* entrance: board settles, already visible by default */
+@media (prefers-reduced-motion:no-preference){
+  .board{animation:settle .9s var(--ease) both}
+  @keyframes settle{from{transform:translateY(14px);filter:blur(3px);opacity:.6}to{transform:none;filter:none;opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .line .fill{transition:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hall-nav{display:none}
+  .clock{margin-left:auto}
+  .board-head{grid-template-columns:1fr}
+  .board-meta{display:none}
+    .cols,.row{grid-template-columns:5.5ch minmax(0,1fr) auto}
+  .cols .svc,.row .svc{display:none}
+  .stops{grid-template-columns:1fr;row-gap:36px}
+  .stop{padding:2px 0 0 52px}
+  .line::before{left:11px;right:auto;top:14px;bottom:14px;width:6px;height:auto}
+  .line .fill{left:11px;top:14px;width:6px;height:0;transition:height 1.6s var(--ease)}
+  .line.go .fill{width:6px;height:calc(100% - 28px)}
+  .head-sub{flex-direction:column;align-items:start}
+  .b2-cols,.b2-row{grid-template-columns:minmax(0,1fr) auto}
+  .guichet{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .cols,.row{grid-template-columns:minmax(0,1fr);row-gap:2px;padding-top:12px;padding-bottom:12px}
+  .cols .t,.cols .task{display:none}
+  .row .t{grid-column:1;grid-row:1;font-size:.8em}
+  .row .task{grid-column:1;grid-row:2;font-size:1rem;line-height:1.2}
+  .row .st{grid-column:1;grid-row:3;justify-self:start;margin-top:6px}
+  .cols .st{display:none}
+  .row:nth-child(n+4){display:none}
+  .board-foot{padding:14px 20px}
+  .board-foot .btn{width:100%}
+  .board-foot .note{display:none}
+      .board-head h1{font-size:2.6rem}
+  .board-head h1 + p{font-size:1rem;margin-top:12px}
+  .board-head{gap:18px;padding-bottom:20px}
+  .two{grid-template-columns:1fr}
+  .slot-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hall-bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="xTend, accueil">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#f5c400"/><path d="M7 8l5 5-5 5M14 18h6" stroke="#1a1600" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>x<b>T</b>end</span>
+    </a>
+    <nav class="hall-nav" aria-label="Navigation principale">
+      <a href="#itineraire">Méthode</a>
+      <a href="#taches">Tâches</a>
+      <a href="#infos">Questions</a>
+      <a href="#guichet">Contact</a>
+    </nav>
+    <time class="clock" id="clock" aria-label="Heure actuelle">--:--</time>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="board">
+        <div class="board-head">
+          <h1 id="h1">Vos tâches partent <em>à l’heure.</em></h1>
+          <div class="head-sub">
+            <p>xTend repère les tâches qui vous coûtent des heures chaque semaine et les <strong>automatise avec l’IA</strong>. Pour les TPE et les PME, sans jargon.</p>
+            <p class="board-meta" aria-hidden="true">Départs du <span id="today">jour</span></p>
+          </div>
+        </div>
+
+        <p class="sample">Exemples de tâches courantes</p>
+        <div class="cols" aria-hidden="true">
+          <span class="t">Heure</span><span class="task">Tâche</span><span class="svc">Service</span><span class="st">État</span>
+        </div>
+        <ul class="rows" id="rows">
+          <li class="row"><span class="t">08:00</span><span class="task">Relances des factures impayées</span><span class="svc">Compta</span><span class="st late" data-to="AUTOMATISÉ">EN RETARD</span></li>
+          <li class="row"><span class="t">08:30</span><span class="task">Tri et réponses aux emails clients</span><span class="svc">Accueil</span><span class="st late" data-to="AUTOMATISÉ">EN RETARD</span></li>
+          <li class="row"><span class="t">09:15</span><span class="task">Prise de rendez-vous</span><span class="svc">Agenda</span><span class="st late" data-to="AUTOMATISÉ">EN RETARD</span></li>
+          <li class="row"><span class="t">10:00</span><span class="task">Devis à préparer et envoyer</span><span class="svc">Commercial</span><span class="st late" data-to="AUTOMATISÉ">EN RETARD</span></li>
+          <li class="row"><span class="t">11:45</span><span class="task">Saisie des notes de frais</span><span class="svc">Compta</span><span class="st late" data-to="AUTOMATISÉ">EN RETARD</span></li>
+        </ul>
+
+        <div class="board-foot">
+          <p class="note">Premier échange : on regarde ensemble les tâches qui vous ralentissent.</p>
+          <a class="btn" href="#guichet">Réserver un appel <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="itineraire" aria-labelledby="h-iti">
+    <div class="wrap">
+      <h2 id="h-iti">L’itinéraire, du premier appel à la mise en service</h2>
+      <p class="lede">Pas de grand projet abstrait. On part de vos journées, on choisit les tâches qui rapportent le plus de temps, et on les met en marche une par une.</p>
+      <div class="line" id="line">
+        <span class="fill" aria-hidden="true"></span>
+        <ol class="stops">
+        <li class="stop" style="--d:.1s"><h3>Diagnostic</h3><p>Un appel pour lister ce qui se répète dans vos semaines et ce que ça vous coûte.</p></li>
+        <li class="stop" style="--d:.5s"><h3>Plan</h3><p>On choisit les automatisations les plus utiles et on vous dit clairement ce qu’elles feront.</p></li>
+        <li class="stop" style="--d:.9s"><h3>Mise en place</h3><p>On branche l’IA sur vos outils existants : messagerie, agenda, facturation, tableurs.</p></li>
+        <li class="stop end" style="--d:1.3s"><h3>Suivi</h3><p>On vérifie que tout tourne, on ajuste, et vous gardez la main à chaque étape.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="taches" aria-labelledby="h-taches">
+    <div class="wrap">
+      <h2 id="h-taches">Ce qui peut partir sans vous</h2>
+      <p class="lede">Quelques exemples par service. Votre liste sera la vôtre : on la construit ensemble pendant le diagnostic.</p>
+      <div class="board2" role="table" aria-label="Exemples de tâches automatisables">
+        <div class="b2-cols" role="row"><span role="columnheader">Tâche</span><span role="columnheader">Fréquence (exemple)</span></div>
+        <div class="grp" role="rowgroup">
+          <div class="grp-h" role="row"><span role="rowheader"><b class="q">A</b>Administratif</span></div>
+          <div class="b2-row" role="row"><span role="cell">Classement des documents reçus</span><span role="cell">Chaque jour</span></div>
+          <div class="b2-row" role="row"><span role="cell">Rappels et relances automatiques</span><span role="cell">Chaque semaine</span></div>
+          <div class="b2-row" role="row"><span role="cell">Comptes rendus de réunion</span><span role="cell">Chaque semaine</span></div>
+        </div>
+        <div class="grp" role="rowgroup">
+          <div class="grp-h" role="row"><span role="rowheader"><b class="q">B</b>Commercial</span></div>
+          <div class="b2-row" role="row"><span role="cell">Qualification des demandes entrantes</span><span role="cell">Chaque jour</span></div>
+          <div class="b2-row" role="row"><span role="cell">Brouillons de devis</span><span role="cell">Chaque semaine</span></div>
+          <div class="b2-row" role="row"><span role="cell">Suivi des prospects</span><span role="cell">Chaque semaine</span></div>
+        </div>
+        <div class="grp" role="rowgroup">
+          <div class="grp-h" role="row"><span role="rowheader"><b class="q">C</b>Service client</span></div>
+          <div class="b2-row" role="row"><span role="cell">Réponses aux questions fréquentes</span><span role="cell">Chaque jour</span></div>
+          <div class="b2-row" role="row"><span role="cell">Prise et confirmation de rendez-vous</span><span role="cell">Chaque jour</span></div>
+          <div class="b2-row" role="row"><span role="cell">Tri des emails par urgence</span><span role="cell">Chaque jour</span></div>
+        </div>
+        <div class="grp" role="rowgroup">
+          <div class="grp-h" role="row"><span role="rowheader"><b class="q">D</b>Comptabilité</span></div>
+          <div class="b2-row" role="row"><span role="cell">Saisie des factures et notes de frais</span><span role="cell">Chaque semaine</span></div>
+          <div class="b2-row" role="row"><span role="cell">Rapprochements simples</span><span role="cell">Chaque mois</span></div>
+          <div class="b2-row" role="row"><span role="cell">Tableaux de suivi mensuels</span><span role="cell">Chaque mois</span></div>
+        </div>
+      </div>
+      <div class="slot-row" role="note">
+        <span>Témoignages clients</span>
+        <span class="flaps" aria-label="Bientôt"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="infos" aria-labelledby="h-infos">
+    <div class="wrap">
+      <h2 id="h-infos">Informations voyageurs</h2>
+      <div class="faq">
+        <details>
+          <summary>Faut-il des compétences techniques ?<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M5 14h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
+          <div class="a"><p>Non. Vous connaissez votre métier, nous nous occupons de la partie technique. On vous explique ce qui est mis en place avec des mots simples.</p></div>
+        </details>
+        <details>
+          <summary>Faut-il changer nos outils ?<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M5 14h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
+          <div class="a"><p>On part de ce que vous utilisez déjà. L’objectif est de faire travailler vos outils ensemble, pas de tout remplacer.</p></div>
+        </details>
+        <details>
+          <summary>Par quoi commence-t-on ?<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M5 14h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
+          <div class="a"><p>Par un appel. On liste vos tâches répétitives, on estime le temps qu’elles prennent, et on identifie celle qui vaut le plus la peine d’être automatisée en premier.</p></div>
+        </details>
+        <details>
+          <summary>Et nos données ?<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M5 14h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
+          <div class="a"><p>On en parle dès le premier échange : quelles données sont utilisées, où elles passent, et qui y a accès. Vous décidez de ce qui est automatisé ou non.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="guichet" aria-labelledby="h-guichet" style="padding-top:0">
+    <div class="wrap guichet">
+      <aside>
+        <h2 id="h-guichet">Au guichet</h2>
+        <p>Dites-nous quelle tâche vous fait perdre le plus de temps. On revient vers vous pour fixer un appel.</p>
+        <ul>
+          <li><b>Email</b><span class="todo">[email à fournir]</span></li>
+          <li><b>Pour qui</b><span>TPE et PME</span></li>
+        </ul>
+      </aside>
+
+      <form class="counter" id="contact" novalidate>
+        <div class="counter-head">
+          <h3>Réserver un appel</h3>
+          <span class="flaps" id="counter-flaps" aria-hidden="true"></span>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-name">Nom</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+            <p class="err" id="e-name"></p>
+          </div>
+          <div class="field">
+            <label for="f-co">Entreprise</label>
+            <input id="f-co" name="company" autocomplete="organization" required aria-describedby="e-co">
+            <p class="err" id="e-co"></p>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <p class="err" id="e-email"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">Téléphone <small>(facultatif)</small></label>
+            <input id="f-tel" name="phone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-task">La tâche qui vous fait perdre le plus de temps</label>
+          <textarea id="f-task" name="task" required aria-describedby="e-task" placeholder="Ex. : je passe mes lundis à relancer les factures en retard."></textarea>
+          <p class="err" id="e-task"></p>
+        </div>
+        <button class="btn" type="submit">Envoyer ma demande
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="mark"><span>x<b style="color:var(--signal)">T</b>end</span></span>
+    <p>IA et automatisation pour TPE et PME.</p>
+    <p><a href="#guichet">Réserver un appel</a></p>
+  </div>
+</footer>
+
+<script>
+/* ---- Configuration: replace before going live ---- */
+const CONTACT_EMAIL = "contact@exemple.fr"; // placeholder
+const FORM_ENDPOINT = "";                   // e.g. a Formspree / Netlify Forms URL; empty = opens the visitor's mail app
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZÉ ";
+
+/* Clock + date (Paris time) */
+const clock = document.getElementById("clock"), today = document.getElementById("today");
+function tick(){
+  const now = new Date();
+  clock.textContent = now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});
+  clock.setAttribute("datetime", now.toISOString());
+  today.textContent = now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"});
+}
+tick(); setInterval(tick, 15000);
+
+/* Split-flap cells */
+function build(el, text, width){
+  const w = width || text.length;
+  el.innerHTML = "";
+  for(let i=0;i<w;i++){ const c=document.createElement("i"); c.textContent=(text[i]||" ").replace(" "," "); el.appendChild(c); }
+  return [...el.children];
+}
+function flipTo(cells, text, delay=0){
+  return new Promise(res=>{
+    if(reduce){ cells.forEach((c,i)=>c.textContent=(text[i]||" ").replace(" "," ")); return res(); }
+    let pending = cells.length;
+    cells.forEach((c,i)=>{
+      const target = text[i]||" ";
+      let steps = 4 + Math.floor(Math.random()*6) + i;
+      setTimeout(function step(){
+        const leaf=document.createElement("b"); leaf.className="leaf"; leaf.textContent=c.firstChild ? c.firstChild.textContent : "";
+        c.textContent = (steps<=0 ? target : GLYPHS[Math.floor(Math.random()*GLYPHS.length)]).replace(" "," ");
+        c.appendChild(leaf); leaf.addEventListener("animationend",()=>leaf.remove());
+        if(steps-- > 0) setTimeout(step, 55); else if(--pending===0) res();
+      }, delay + i*25);
+    });
+  });
+}
+
+/* Board: statuses flip from EN RETARD to AUTOMATISÉ, row by row */
+const WIDTH = 10;
+const statuses = [...document.querySelectorAll(".row .st")].map(st=>{
+  const from = st.textContent.trim(), to = st.dataset.to;
+  st.setAttribute("aria-label", to); st.textContent = "";
+  const f = document.createElement("span"); f.className="flaps"; f.setAttribute("aria-hidden","true"); st.appendChild(f);
+  return {st, cells: build(f, from.padEnd(WIDTH), WIDTH), to: to.padEnd(WIDTH)};
+});
+setTimeout(async ()=>{
+  for(const s of statuses){
+    await flipTo(s.cells, s.to);
+    s.st.classList.replace("late","done");
+  }
+}, reduce ? 0 : 900);
+
+/* Testimonials slot and counter label */
+const slot = document.querySelector(".slot-row .flaps");
+const slotCells = build(slot, "BIENTÔT".padEnd(7), 7);
+const counterCells = build(document.getElementById("counter-flaps"), "OUVERT", 6);
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  if(e.target===slot) flipTo(slotCells, "BIENTÔT");
+  if(e.target.id==="counter-flaps") flipTo(counterCells, "OUVERT");
+  if(e.target.id==="line") e.target.classList.add("go");
+  io.unobserve(e.target);
+}),{threshold:.5});
+[slot, document.getElementById("counter-flaps"), document.getElementById("line")].forEach(el=>io.observe(el));
+
+
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/* Contact form */
+const form = document.getElementById("contact"), status = document.getElementById("status");
+const rules = {
+  "f-name":  v=>v ? "" : "Indiquez votre nom.",
+  "f-co":    v=>v ? "" : "Indiquez le nom de votre entreprise.",
+  "f-email": v=>!v ? "Indiquez votre email pour qu’on puisse vous répondre." : (emailRe.test(v) ? "" : "Cet email semble incomplet. Vérifiez-le, par exemple : vous@entreprise.fr"),
+  "f-task":  v=>v ? "" : "Décrivez en une phrase la tâche qui vous prend le plus de temps."
+};
+function check(id){
+  const el = document.getElementById(id), msg = rules[id](el.value.trim());
+  el.setAttribute("aria-invalid", msg ? "true" : "false");
+  el.parentElement.querySelector(".err").textContent = msg;
+  return !msg;
+}
+Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener("blur", ()=>{ if(document.getElementById(id).value) check(id); }));
+form.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const ok = Object.keys(rules).map(check).every(Boolean);
+  if(!ok){ form.querySelector('[aria-invalid="true"]').focus(); status.className="status"; status.textContent="Il manque quelques informations."; return; }
+  const data = Object.fromEntries(new FormData(form));
+  const btn = form.querySelector("button");
+  if(FORM_ENDPOINT){
+    btn.disabled = true; status.className="status"; status.textContent="Envoi en cours…";
+    try{
+      const r = await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(data)});
+      if(!r.ok) throw new Error(r.status);
+      form.reset(); status.className="status ok"; status.textContent="Demande envoyée. On revient vers vous très vite.";
+      flipTo(counterCells, "REÇU  ");
+    }catch(err){
+      status.className="status"; status.textContent="L’envoi n’a pas abouti. Réessayez, ou écrivez-nous à "+CONTACT_EMAIL+".";
+    }finally{ btn.disabled = false; }
+  }else{
+    const body = `Nom : ${data.name}\nEntreprise : ${data.company}\nEmail : ${data.email}\nTéléphone : ${data.phone||"-"}\n\nTâche : ${data.task}`;
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande d’appel - "+data.company)}&body=${encodeURIComponent(body)}`;
+    status.className="status ok"; status.textContent="Votre messagerie s’ouvre avec la demande prête à envoyer.";
+  }
+});
+</script>
+</body>
+</html>
